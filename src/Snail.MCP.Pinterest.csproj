@@ -1,0 +1,20 @@
+<Project Sdk="Snail.Sdk.Mcp">
+
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Description>Lets an agent read, publish, analyse and tidy one Pinterest account's boards and pins through Pinterest API v5.</Description>
+    <PackageTags>mcp;mcp-server;modelcontextprotocol;ai</PackageTags>
+    <RepositoryUrl>https://github.com/orldev/Snail.MCP.Pinterest</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/orldev/Snail.MCP.Pinterest</PackageProjectUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Snail.MCP.Pinterest.Tests" />
+    <InternalsVisibleTo Include="Snail.MCP.Pinterest.Benchmarks" />
+  </ItemGroup>
+
+</Project>

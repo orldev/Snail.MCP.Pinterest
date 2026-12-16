@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.orldev/snail-mcp-pinterest",
+  "description": "Lets an agent read, publish, analyse and tidy one Pinterest account's boards and pins through Pinterest API v5.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "identifier": "Snail.MCP.Pinterest",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
+        {
+          "name": "SNAIL_MCP_PINTEREST_TOKEN",
+          "description": "Access token of the Pinterest account, generated for the app at developers.pinterest.com",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "SNAIL_MCP_PINTEREST_SANDBOX",
+          "description": "true sends every request to the Pinterest sandbox instead of the account",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "false"
+        },
+        {
+          "name": "SNAIL_MCP_PINTEREST_DAILY_BUDGET",
+          "description": "The most requests a day this server sends; 1000 is a Trial app's limit, 0 counts without a limit",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "1000"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/orldev/Snail.MCP.Pinterest",
+    "source": "github"
+  }
+}
