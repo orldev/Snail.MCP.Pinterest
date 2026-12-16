@@ -2,7 +2,8 @@
 
 Effective: December 16, 2026
 
-Snail Boards (the software published as Snail.MCP.Pinterest) is a personal tool. It connects to one Pinterest
+Snail Boards (the software published as Snail.MCP.Pinterest) is developed and operated by NinjaMsg. It is a personal
+tool. It connects to one Pinterest
 account — its developer's own — so that the developer can read, analyse and organise that account's boards and pins
 from an AI assistant running on the developer's computer. It is not offered to other Pinterest users, and it has no
 users other than its developer.
@@ -43,5 +44,4 @@ tool then stops working until it is authorised again.
 
 ## Contact
 
-Questions about this policy: the issues of the project's repository,
-https://github.com/orldev/Snail.MCP.Pinterest/issues.
+Questions about this policy or about the data Snail Boards holds: NinjaMsg, privacy@ninjamsg.fyi.
