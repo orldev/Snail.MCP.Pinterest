@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Version>0.1.0</Version>
-    <Description>Lets an agent read, publish, analyse and tidy one Pinterest account's boards and pins through Pinterest API v5.</Description>
+    <Description>Reads, publishes, analyses and tidies the boards and pins of one Pinterest account via API v5.</Description>
     <PackageTags>mcp;mcp-server;modelcontextprotocol;ai</PackageTags>
     <RepositoryUrl>https://github.com/orldev/Snail.MCP.Pinterest</RepositoryUrl>
     <PackageProjectUrl>https://github.com/orldev/Snail.MCP.Pinterest</PackageProjectUrl>

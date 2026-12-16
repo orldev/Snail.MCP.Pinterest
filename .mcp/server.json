@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.orldev/snail-mcp-pinterest",
-  "description": "Lets an agent read, publish, analyse and tidy one Pinterest account's boards and pins through Pinterest API v5.",
+  "description": "Reads, publishes, analyses and tidies the boards and pins of one Pinterest account via API v5.",
   "version": "0.1.0",
   "packages": [
     {
