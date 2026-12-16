@@ -1,8 +1,8 @@
-# Privacy Policy — Snail Boards
+# Privacy Policy — NinjaMsg Boards
 
 Effective: December 16, 2026
 
-Snail Boards (the software published as Snail.MCP.Pinterest) is developed and operated by NinjaMsg. It is a personal
+NinjaMsg Boards (the software published as Snail.MCP.Pinterest) is developed and operated by NinjaMsg. It is a personal
 tool. It connects to one Pinterest
 account — its developer's own — so that the developer can read, analyse and organise that account's boards and pins
 from an AI assistant running on the developer's computer. It is not offered to other Pinterest users, and it has no
@@ -44,4 +44,4 @@ tool then stops working until it is authorised again.
 
 ## Contact
 
-Questions about this policy or about the data Snail Boards holds: NinjaMsg, privacy@ninjamsg.fyi.
+Questions about this policy or about the data NinjaMsg Boards holds: NinjaMsg, privacy@ninjamsg.fyi.
