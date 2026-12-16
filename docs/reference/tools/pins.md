@@ -83,3 +83,32 @@ Read one pin by its id, with the same fields pinterest_list_pins gives. Spends o
 
 </details>
 
+## <code>pinterest_<wbr>view_<wbr>pin</code>
+
+Show one pin by its id: the fields pinterest_get_pin gives and its picture 600 pixels wide (the cover of a video, the first of several), to look at its style or contents. Spends one request of the quota; the picture comes from Pinterest's CDN and spends none. Changes nothing.
+
+*read-only · repeat-safe · may reach outside services.*
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `pinId` | `string` | yes | — | The id of a pin, as pinterest_list_pins gives it: digits only. |
+
+<details><summary>JSON Schema</summary>
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "pinId": {
+      "description": "The id of a pin, as pinterest_list_pins gives it: digits only.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pinId"
+  ]
+}
+```
+
+</details>
+

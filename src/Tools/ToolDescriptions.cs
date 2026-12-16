@@ -16,6 +16,8 @@ internal static class ToolDescriptions
 
     public const string GetPin = "Read one pin by its id, with the same fields pinterest_list_pins gives. Spends one request of the quota. Changes nothing.";
 
+    public const string ViewPin = "Show one pin by its id: the fields pinterest_get_pin gives and its picture 600 pixels wide (the cover of a video, the first of several), to look at its style or contents. Spends one request of the quota; the picture comes from Pinterest's CDN and spends none. Changes nothing.";
+
     /// <summary>The limit is <see cref="ToolArguments.MostPageSize"/>; a guard test holds the words to it.</summary>
     public const string PageSize = "How many items the page holds, 1 to 250; 25 when not given. A bigger page spends the quota on fewer requests.";
 

@@ -50,6 +50,7 @@ public sealed class StdioContractTests
     [InlineData("pinterest_list_boards", "pageSize", 0)]
     [InlineData("pinterest_get_board", "boardId", "../user_account")]
     [InlineData("pinterest_list_pins", "sectionId", "3")]
+    [InlineData("pinterest_view_pin", "pinId", "")]
     public async Task Reading_WithWhatCannotBeAsked_IsRefusedForItsArguments(string tool, string parameter, object value)
     {
         await using McpClient client = await ServerProgram.StartAsync(Assembly, Variable);

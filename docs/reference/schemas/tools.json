@@ -169,5 +169,28 @@
       "readOnlyHint": true
     },
     "skill": null
+  },
+  {
+    "name": "pinterest_view_pin",
+    "description": "Show one pin by its id: the fields pinterest_get_pin gives and its picture 600 pixels wide (the cover of a video, the first of several), to look at its style or contents. Spends one request of the quota; the picture comes from Pinterest\u0027s CDN and spends none. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pinId": {
+          "description": "The id of a pin, as pinterest_list_pins gives it: digits only.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pinId"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
   }
 ]

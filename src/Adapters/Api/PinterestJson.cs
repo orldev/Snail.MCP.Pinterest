@@ -82,27 +82,31 @@ internal sealed record PinWire(
         CreatedAt,
         Media?.MediaType ?? "",
         DominantColor,
-        Media?.Picture(),
+        Media?.Picture(PinMediaWire.Largest),
+        Media?.Picture(PinMediaWire.ToLookAt),
         IsOwner ?? false);
 }
 
 /// <summary>What a pin shows: one picture in sizes, a video with its cover, or several of either.</summary>
 internal sealed record PinMediaWire(string? MediaType, Dictionary<string, ImageWire>? Images, string? CoverImageUrl, int? Width, int? Height, List<PinMediaWire>? Items)
 {
-    /// <remarks>The sizes from the largest down, as the API reference lists them for every image pin.</remarks>
-    private static readonly string[] Sizes = ["1200x", "600x", "400x300", "150x150"];
+    /// <summary>The sizes from the largest down, as the API reference lists them for every image pin.</summary>
+    public static readonly IReadOnlyList<string> Largest = ["1200x", "600x", "400x300", "150x150"];
 
-    public Picture? Picture()
+    /// <summary>The size to look at first: 600 pixels wide shows a pin whole at a tenth of the bytes of the largest.</summary>
+    public static readonly IReadOnlyList<string> ToLookAt = ["600x", "1200x", "400x300", "150x150"];
+
+    public Picture? Picture(IReadOnlyList<string> sizes)
     {
-        ImageWire? largest = Sizes.Select(size => Images?.GetValueOrDefault(size)).FirstOrDefault(image => !string.IsNullOrEmpty(image?.Url));
+        ImageWire? found = sizes.Select(size => Images?.GetValueOrDefault(size)).FirstOrDefault(image => !string.IsNullOrEmpty(image?.Url));
 
-        if (largest is not null)
-            return new Picture(largest.Url!, largest.Width ?? 0, largest.Height ?? 0);
+        if (found is not null)
+            return new Picture(found.Url!, found.Width ?? 0, found.Height ?? 0);
 
         if (!string.IsNullOrEmpty(CoverImageUrl))
             return new Picture(CoverImageUrl, Width ?? 0, Height ?? 0);
 
-        return Items?.Select(item => item.Picture()).FirstOrDefault(picture => picture is not null);
+        return Items?.Select(item => item.Picture(sizes)).FirstOrDefault(picture => picture is not null);
     }
 }
 

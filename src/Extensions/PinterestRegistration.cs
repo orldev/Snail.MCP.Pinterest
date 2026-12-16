@@ -6,7 +6,7 @@ using Snail.Sdk.Mcp.Hosting;
 
 namespace Snail.MCP.Pinterest.Extensions;
 
-/// <summary>Registers the way to Pinterest: the settings, the shared request ledger and the client the tools ask.</summary>
+/// <summary>Registers the way to Pinterest: the settings, the shared request ledger, the client the tools ask and the one that fetches pictures.</summary>
 public static class PinterestRegistration
 {
     extension(IServiceCollection services)
@@ -19,6 +19,7 @@ public static class PinterestRegistration
             services.AddSingleton(settings);
             services.AddSingleton(new RequestBudget(settings, ledger, TimeProvider.System));
             services.AddSingleton<IPinterest>(provider => new PinterestClient(PinterestClient.HttpOf(settings), settings, provider.GetRequiredService<RequestBudget>()));
+            services.AddSingleton<IPictures>(_ => new PinterestCdn(PinterestCdn.HttpOf()));
 
             return services;
         }

@@ -67,6 +67,14 @@ internal static class AnswerFields
         ["isOwner"] = pin.IsOwner
     };
 
+    /// <summary>A picture as a model reads it.</summary>
+    public static JsonObject Of(Picture picture) => new()
+    {
+        ["url"] = picture.Url,
+        ["width"] = picture.Width,
+        ["height"] = picture.Height
+    };
+
     /// <summary>A page as a model reads it: its items, the bookmark of the next page, and what an empty page means.</summary>
     /// <param name="page">The page.</param>
     /// <param name="item">The fields of one item.</param>
