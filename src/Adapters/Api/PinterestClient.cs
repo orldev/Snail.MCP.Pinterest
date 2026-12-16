@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -46,6 +47,35 @@ internal sealed class PinterestClient(HttpClient http, PinterestSettings setting
         GetAsync("user_account", PinterestJson.Default.AccountWire, wire => wire.ToAccount(), cancellationToken);
 
     /// <inheritdoc/>
+    public Task<Answer<Page<Board>>> ListBoardsAsync(string? bookmark, int pageSize, CancellationToken cancellationToken) =>
+        GetAsync(Paged("boards", bookmark, pageSize), PinterestJson.Default.PageWireBoardWire, wire => wire.ToPage(board => board.ToBoard()), cancellationToken);
+
+    /// <inheritdoc/>
+    public Task<Answer<Board>> GetBoardAsync(string boardId, CancellationToken cancellationToken) =>
+        GetAsync($"boards/{Escaped(boardId)}", PinterestJson.Default.BoardWire, wire => wire.ToBoard(), cancellationToken);
+
+    /// <inheritdoc/>
+    public Task<Answer<Page<Section>>> ListSectionsAsync(string boardId, string? bookmark, int pageSize, CancellationToken cancellationToken) =>
+        GetAsync(Paged($"boards/{Escaped(boardId)}/sections", bookmark, pageSize), PinterestJson.Default.PageWireSectionWire, wire => wire.ToPage(section => section.ToSection()), cancellationToken);
+
+    /// <inheritdoc/>
+    public Task<Answer<Page<Pin>>> ListPinsAsync(string? boardId, string? sectionId, string? bookmark, int pageSize, CancellationToken cancellationToken)
+    {
+        string path = (boardId, sectionId) switch
+        {
+            ({ } board, { } section) => $"boards/{Escaped(board)}/sections/{Escaped(section)}/pins",
+            ({ } board, null) => $"boards/{Escaped(board)}/pins",
+            _ => "pins"
+        };
+
+        return GetAsync(Paged(path, bookmark, pageSize), PinterestJson.Default.PageWirePinWire, wire => wire.ToPage(pin => pin.ToPin()), cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<Answer<Pin>> GetPinAsync(string pinId, CancellationToken cancellationToken) =>
+        GetAsync($"pins/{Escaped(pinId)}", PinterestJson.Default.PinWire, wire => wire.ToPin(), cancellationToken);
+
+    /// <inheritdoc/>
     public void Dispose() => http.Dispose();
 
     private async Task<Answer<T>> GetAsync<TWire, T>(string path, JsonTypeInfo<TWire> shape, Func<TWire, T> map, CancellationToken cancellationToken)
@@ -86,6 +116,15 @@ internal sealed class PinterestClient(HttpClient http, PinterestSettings setting
 
         return PinterestFailures.RateLimited(said, until);
     }
+
+    private static string Paged(string path, string? bookmark, int pageSize)
+    {
+        string size = pageSize.ToString(CultureInfo.InvariantCulture);
+
+        return string.IsNullOrEmpty(bookmark) ? $"{path}?page_size={size}" : $"{path}?page_size={size}&bookmark={Uri.EscapeDataString(bookmark)}";
+    }
+
+    private static string Escaped(string id) => Uri.EscapeDataString(id);
 
     private static async Task<string> WordsOfAsync(HttpResponseMessage response, CancellationToken cancellationToken)
     {

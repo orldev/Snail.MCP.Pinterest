@@ -27,4 +27,63 @@ internal static class AnswerFields
         ["resetsAt"] = ToolAnswer.Moment(quota.ResetsAt),
         ["pausedUntil"] = quota.PausedUntil is { } until ? ToolAnswer.Moment(until) : null
     };
+
+    /// <summary>A board as a model reads it.</summary>
+    public static JsonObject Of(Board board) => new()
+    {
+        ["id"] = board.Id,
+        ["name"] = board.Name,
+        ["description"] = board.Description,
+        ["privacy"] = board.Privacy,
+        ["pins"] = board.Pins,
+        ["followers"] = board.Followers,
+        ["collaborators"] = board.Collaborators,
+        ["cover"] = board.Cover,
+        ["createdAt"] = board.CreatedAt,
+        ["pinsModifiedAt"] = board.PinsModifiedAt
+    };
+
+    /// <summary>A section as a model reads it.</summary>
+    public static JsonObject Of(Section section) => new()
+    {
+        ["id"] = section.Id,
+        ["name"] = section.Name
+    };
+
+    /// <summary>A pin as a model reads it.</summary>
+    public static JsonObject Of(Pin pin) => new()
+    {
+        ["id"] = pin.Id,
+        ["title"] = pin.Title,
+        ["description"] = pin.Description,
+        ["altText"] = pin.AltText,
+        ["link"] = pin.Link,
+        ["boardId"] = pin.BoardId,
+        ["sectionId"] = pin.SectionId,
+        ["createdAt"] = pin.CreatedAt,
+        ["mediaType"] = pin.MediaType,
+        ["dominantColor"] = pin.DominantColor,
+        ["picture"] = pin.Picture?.Url,
+        ["isOwner"] = pin.IsOwner
+    };
+
+    /// <summary>A page as a model reads it: its items, the bookmark of the next page, and what an empty page means.</summary>
+    /// <param name="page">The page.</param>
+    /// <param name="item">The fields of one item.</param>
+    /// <param name="empty">What an empty first page says about the account.</param>
+    public static JsonObject Of<T>(Page<T> page, Func<T, JsonObject> item, string empty)
+    {
+        JsonArray items = [.. page.Items.Select(item)];
+        JsonObject fields = new()
+        {
+            ["items"] = items,
+            ["count"] = page.Items.Count,
+            ["next"] = page.Next
+        };
+
+        if (page.Items.Count == 0)
+            fields["note"] = empty;
+
+        return fields;
+    }
 }

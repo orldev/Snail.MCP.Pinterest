@@ -19,9 +19,13 @@ public static class ServerRegistration
         to the account or to the sandbox, and how much of the day's request quota is left. The quota is small (a Trial
         app has 1000 requests a day for everything), so ask for what you need rather than everything there is.
 
+        Reading: pinterest_list_boards, pinterest_get_board, pinterest_list_sections, pinterest_list_pins and
+        pinterest_get_pin. A list comes a page at a time; an answer's next is the bookmark of the page after it, and
+        null means the list has ended.
+
         Every answer is JSON with an ok flag, and a failed call is also flagged isError. When ok is false, read error
-        and hint and fix the call instead of retrying it verbatim; type names the failure: notConfigured, unauthorized,
-        forbidden, notFound, rateLimited, quotaSpent, refused, unavailable, unreachable, unreadable.
+        and hint and fix the call instead of retrying it verbatim; type names the failure: arguments, notConfigured,
+        unauthorized, forbidden, notFound, rateLimited, quotaSpent, refused, unavailable, unreachable, unreadable.
         """;
 
     /// <summary>The server's name, version and instructions.</summary>
@@ -35,6 +39,11 @@ public static class ServerRegistration
     {
         /// <summary>Every tool of the server; a native build keeps the methods of the classes named here.</summary>
         /// <remarks>The jobs of the server beside its tools: the mirror's sync and the analysis will be jobs a client reads or awaits as a resource.</remarks>
-        public IMcpServerBuilder WithServerTools() => builder.WithTools<DiagnosticsTools>().WithJobs(PinterestSettings.Name);
+        public IMcpServerBuilder WithServerTools() =>
+            builder
+                .WithTools<DiagnosticsTools>()
+                .WithTools<BoardTools>()
+                .WithTools<PinTools>()
+                .WithJobs(PinterestSettings.Name);
     }
 }

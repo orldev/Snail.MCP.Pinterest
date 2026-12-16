@@ -12,7 +12,7 @@ namespace Snail.MCP.Pinterest.Adapters.Api;
 internal static class PinterestFailures
 {
     /// <summary>Every type a failure of this server carries.</summary>
-    public static readonly IReadOnlyList<string> Types = ["notConfigured", "unauthorized", "forbidden", "notFound", "rateLimited", "quotaSpent", "refused", "unavailable", "unreachable", "unreadable"];
+    public static readonly IReadOnlyList<string> Types = ["arguments", "notConfigured", "unauthorized", "forbidden", "notFound", "rateLimited", "quotaSpent", "refused", "unavailable", "unreachable", "unreadable"];
 
     /// <summary>No token is set.</summary>
     public static AnswerFailure NotConfigured => Answer.Failed("No Pinterest token is set.", PinterestSettings.WhatToSet, "notConfigured");

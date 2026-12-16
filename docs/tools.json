@@ -1,5 +1,7 @@
 {
   "families": [
-    { "type": "DiagnosticsTools", "slug": "diagnostics", "title": "Diagnostics" }
+    { "type": "DiagnosticsTools", "slug": "diagnostics", "title": "Diagnostics" },
+    { "type": "BoardTools", "slug": "boards", "title": "Boards" },
+    { "type": "PinTools", "slug": "pins", "title": "Pins" }
   ]
 }

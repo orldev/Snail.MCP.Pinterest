@@ -6,6 +6,11 @@ namespace Snail.MCP.Pinterest.Adapters.Api;
 /// <summary>The JSON of Pinterest API v5 and of the request ledger, generated: a native build looks nothing up at run time.</summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower)]
 [JsonSerializable(typeof(AccountWire))]
+[JsonSerializable(typeof(BoardWire))]
+[JsonSerializable(typeof(PinWire))]
+[JsonSerializable(typeof(PageWire<BoardWire>))]
+[JsonSerializable(typeof(PageWire<SectionWire>))]
+[JsonSerializable(typeof(PageWire<PinWire>))]
 [JsonSerializable(typeof(ErrorWire))]
 [JsonSerializable(typeof(Ledger))]
 internal sealed partial class PinterestJson : JsonSerializerContext;
@@ -13,8 +18,96 @@ internal sealed partial class PinterestJson : JsonSerializerContext;
 /// <summary>The body of <c>GET /user_account</c>, the fields this server reads.</summary>
 internal sealed record AccountWire(string? Username, string? AccountType, int? BoardCount, int? PinCount, int? FollowerCount, long? MonthlyViews)
 {
-    public Account ToAccount() => new(Username ?? "", AccountType ?? "", BoardCount ?? 0, PinCount ?? 0, FollowerCount ?? 0, MonthlyViews ?? 0);
+    public Account ToAccount() => new(Username ?? "", AccountType ?? "", BoardCount ?? 0, PinCount ?? 0, FollowerCount ?? 0, MonthlyViews >= 0 ? MonthlyViews : null);
 }
+
+/// <summary>A page of a list: what it holds and the bookmark of the next.</summary>
+internal sealed record PageWire<T>(List<T>? Items, string? Bookmark)
+{
+    public Page<TDomain> ToPage<TDomain>(Func<T, TDomain> map)
+    {
+        List<TDomain> items = [.. (Items ?? []).Select(map)];
+
+        return new Page<TDomain>(items, string.IsNullOrEmpty(Bookmark) ? null : Bookmark);
+    }
+}
+
+/// <summary>A board as Pinterest writes it.</summary>
+internal sealed record BoardWire(
+    string Id,
+    string? Name,
+    string? Description,
+    string? Privacy,
+    int? PinCount,
+    int? FollowerCount,
+    int? CollaboratorCount,
+    string? CreatedAt,
+    string? BoardPinsModifiedAt,
+    BoardMediaWire? Media)
+{
+    public Board ToBoard() => new(Id, Name ?? "", Description ?? "", Privacy ?? "", PinCount ?? 0, FollowerCount ?? 0, CollaboratorCount ?? 0, Media?.ImageCoverUrl, CreatedAt, BoardPinsModifiedAt);
+}
+
+/// <summary>The pictures of a board.</summary>
+internal sealed record BoardMediaWire(string? ImageCoverUrl);
+
+/// <summary>A section as Pinterest writes it.</summary>
+internal sealed record SectionWire(string Id, string? Name)
+{
+    public Section ToSection() => new(Id, Name ?? "");
+}
+
+/// <summary>A pin as Pinterest writes it.</summary>
+internal sealed record PinWire(
+    string Id,
+    string? Title,
+    string? Description,
+    string? AltText,
+    string? Link,
+    string? BoardId,
+    string? BoardSectionId,
+    string? CreatedAt,
+    string? DominantColor,
+    bool? IsOwner,
+    PinMediaWire? Media)
+{
+    public Pin ToPin() => new(
+        Id,
+        Title ?? "",
+        Description ?? "",
+        AltText ?? "",
+        string.IsNullOrEmpty(Link) ? null : Link,
+        BoardId ?? "",
+        BoardSectionId,
+        CreatedAt,
+        Media?.MediaType ?? "",
+        DominantColor,
+        Media?.Picture(),
+        IsOwner ?? false);
+}
+
+/// <summary>What a pin shows: one picture in sizes, a video with its cover, or several of either.</summary>
+internal sealed record PinMediaWire(string? MediaType, Dictionary<string, ImageWire>? Images, string? CoverImageUrl, int? Width, int? Height, List<PinMediaWire>? Items)
+{
+    /// <remarks>The sizes from the largest down, as the API reference lists them for every image pin.</remarks>
+    private static readonly string[] Sizes = ["1200x", "600x", "400x300", "150x150"];
+
+    public Picture? Picture()
+    {
+        ImageWire? largest = Sizes.Select(size => Images?.GetValueOrDefault(size)).FirstOrDefault(image => !string.IsNullOrEmpty(image?.Url));
+
+        if (largest is not null)
+            return new Picture(largest.Url!, largest.Width ?? 0, largest.Height ?? 0);
+
+        if (!string.IsNullOrEmpty(CoverImageUrl))
+            return new Picture(CoverImageUrl, Width ?? 0, Height ?? 0);
+
+        return Items?.Select(item => item.Picture()).FirstOrDefault(picture => picture is not null);
+    }
+}
+
+/// <summary>One size of a picture.</summary>
+internal sealed record ImageWire(string? Url, int? Width, int? Height);
 
 /// <summary>The body Pinterest refuses with: its own code and its words.</summary>
 internal sealed record ErrorWire(int? Code, string? Message);

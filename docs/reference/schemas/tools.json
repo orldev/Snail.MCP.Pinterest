@@ -13,5 +13,161 @@
       "readOnlyHint": true
     },
     "skill": null
+  },
+  {
+    "name": "pinterest_list_boards",
+    "description": "List a page of the account\u0027s boards: id, name, description, privacy (PUBLIC, PROTECTED or SECRET), pins, followers, collaborators (more than 0 is a group board, where other people\u0027s pins live too) and cover. Spends one request of the quota per page. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bookmark": {
+          "description": "The next value of the page before, to read the page after it; leave it out for the first page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "pageSize": {
+          "description": "How many items the page holds, 1 to 250; 25 when not given. A bigger page spends the quota on fewer requests.",
+          "type": "integer",
+          "default": 25
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
+  },
+  {
+    "name": "pinterest_get_board",
+    "description": "Read one board of the account by its id, with the same fields pinterest_list_boards gives. Spends one request of the quota. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "description": "The id of a board, as pinterest_list_boards gives it: digits only.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "boardId"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
+  },
+  {
+    "name": "pinterest_list_sections",
+    "description": "List a page of the sections of one board: id and name. Spends one request of the quota per page. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "description": "The id of a board, as pinterest_list_boards gives it: digits only.",
+          "type": "string"
+        },
+        "bookmark": {
+          "description": "The next value of the page before, to read the page after it; leave it out for the first page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "pageSize": {
+          "description": "How many items the page holds, 1 to 250; 25 when not given. A bigger page spends the quota on fewer requests.",
+          "type": "integer",
+          "default": 25
+        }
+      },
+      "required": [
+        "boardId"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
+  },
+  {
+    "name": "pinterest_list_pins",
+    "description": "List a page of pins: of one section when boardId and sectionId are given, of one board when only boardId is, of the whole account when neither is. Each pin has id, title, description, altText, link, boardId, sectionId, createdAt, mediaType, dominantColor, the address of its largest picture, and isOwner (false for a pin saved from someone else). Spends one request of the quota per page. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "boardId": {
+          "description": "The id of the board whose pins to list, as pinterest_list_boards gives it; leave it out for the pins of the whole account.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "sectionId": {
+          "description": "The id of a section of that board, as pinterest_list_sections gives it; needs boardId.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "bookmark": {
+          "description": "The next value of the page before, to read the page after it; leave it out for the first page.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "pageSize": {
+          "description": "How many items the page holds, 1 to 250; 25 when not given. A bigger page spends the quota on fewer requests.",
+          "type": "integer",
+          "default": 25
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
+  },
+  {
+    "name": "pinterest_get_pin",
+    "description": "Read one pin by its id, with the same fields pinterest_list_pins gives. Spends one request of the quota. Changes nothing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pinId": {
+          "description": "The id of a pin, as pinterest_list_pins gives it: digits only.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pinId"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "readOnlyHint": true
+    },
+    "skill": null
   }
 ]
